@@ -5,7 +5,7 @@ info:
   description: Computer Shop Project API UI
   version: 1.0.0
 servers:
-- url: http://localhost:8080
+- url: http://www.andypjt.site
   description: Generated server url
 security:
 - JWT: []
@@ -1189,6 +1189,28 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/ResBusinessInfoDto"
+  "/api/admin/all-product/{startOffset}":
+    get:
+      tags:
+      - 관리자 API
+      summary: 카테고리 구분 없이 모든 상품 페이징 조회
+      operationId: getAllProductWithoutCategory
+      parameters:
+      - name: startOffset
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/ResProductDto"
   "/api/order/{orderId}":
     delete:
       tags:
@@ -1214,6 +1236,22 @@ paths:
       operationId: deleteCart
       parameters:
       - name: cartId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+  "/api/admin/product/{productId}":
+    delete:
+      tags:
+      - 관리자 API
+      summary: 상품 삭제 처리
+      operationId: deleteProductAdmin
+      parameters:
+      - name: productId
         in: path
         required: true
         schema:
@@ -1376,9 +1414,9 @@ components:
       properties:
         email:
           type: string
+          pattern: "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
         password:
           type: string
-          pattern: "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
         name:
           type: string
         birth:
@@ -1388,6 +1426,8 @@ components:
           type: string
           pattern: "^\\d{3}-\\d{4}-\\d{4}$"
         address:
+          type: string
+        addressDetail:
           type: string
         zipCode:
           type: string
@@ -1403,9 +1443,9 @@ components:
       properties:
         email:
           type: string
+          pattern: "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
         password:
           type: string
-          pattern: "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
         name:
           type: string
         birth:
@@ -1415,6 +1455,8 @@ components:
           type: string
           pattern: "^\\d{3}-\\d{4}-\\d{4}$"
         address:
+          type: string
+        addressDetail:
           type: string
         zipCode:
           type: string
@@ -1455,6 +1497,8 @@ components:
           type: string
           pattern: "^\\d{3}-\\d{4}-\\d{4}$"
         address:
+          type: string
+        addressDetail:
           type: string
         zipCode:
           type: string
@@ -1508,6 +1552,8 @@ components:
           type: string
           pattern: "^\\d{3}-\\d{4}-\\d{4}$"
         address:
+          type: string
+        addressDetail:
           type: string
         zipCode:
           type: string
@@ -1564,6 +1610,8 @@ components:
         phone:
           type: string
         address:
+          type: string
+        addressDetail:
           type: string
         zipCode:
           type: string
@@ -1665,6 +1713,9 @@ components:
         quantity:
           type: integer
           format: int32
+        categoryId:
+          type: integer
+          format: int32
     ResCategoryDto:
       type: object
       properties:
@@ -1690,6 +1741,9 @@ components:
         sellerUserId:
           type: integer
           format: int64
+        categoryId:
+          type: integer
+          format: int32
         productImageUrl:
           type: string
         descriptionImageUrl:
